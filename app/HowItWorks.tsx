@@ -248,7 +248,7 @@ export default function HowItWorks() {
         {t === "builder" ? "For Builders" : "For Founders"}
       </button>
     ))}
-  </div>
+   </div>
 </div>
 
         {/* JOURNEY */}

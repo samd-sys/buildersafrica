@@ -86,7 +86,7 @@ export default function LandingPage() {
       </header>
 
       {/* HERO */}
-      {/* Increased padding here (py-20 sm:py-28 md:py-36) to make the container taller */}
+      {/* Increased padding here (py-20 sm:py-28 md:py-36) to make the container taller */} 
       <section className="relative z-10 mx-auto mt-20 w-full max-w-[1150px] overflow-hidden rounded-3xl px-4 py-20 sm:mt-24 sm:px-6 sm:py-28 md:mt-15 md:px-14 md:py-36">
 
         {/* VIDEO BACKGROUND */}

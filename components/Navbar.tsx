@@ -271,15 +271,27 @@ useEffect(() => {
 }, []);
 
 
-  // Hide navbar on landing, login, and signup pages
-  const hideNavbarOn = ["/", "/login", "/signup"];
 
-  if (hideNavbarOn.includes(pathname)) {
-    return null;
-  }
+  // Hide navbar on landing and authentication pages
+  const hideNavbarOn = [
+    "/",
+    "/login",
+    "/signup",
+    "/forgot-password",
+    "/reset-password",
+  ];
+
+  const isPublicPortfolio =
+  pathname.startsWith("/portfolio/") &&
+  pathname !== "/portfolio";
+
+if (hideNavbarOn.includes(pathname) || isPublicPortfolio) {
+  return null;
+}
+
 
   // Dashboard destination based on administrator membership
-  const dashboardHref = isAdmin ? "/dashboard/admin" : "/projects";
+  const dashboardHref = isAdmin ? "/dashboard/admin" : "/portfolio";
 
   // Main navigation items
   const navItems = [
@@ -345,9 +357,9 @@ useEffect(() => {
           <Link
             href={dashboardHref}
             aria-label={
-              isAdmin ? "Open Admin Dashboard" : "Open Projects"
+              isAdmin ? "Open Admin Dashboard" : "Open My Portfolio"
             }
-            title={isAdmin ? "Admin Dashboard" : "Projects"}
+            title={isAdmin ? "Admin Dashboard" : "My Portfolio"}
             className="mb-12 flex items-center gap-4 px-3"
           >
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#00AFEF]/10">
@@ -508,7 +520,7 @@ useEffect(() => {
                 href={dashboardHref}
                 onClick={() => setMobileOpen(false)}
                 aria-label={
-                  isAdmin ? "Open Admin Dashboard" : "Open Projects"
+                  isAdmin ? "Open Admin Dashboard" : "Open My Portfolio"
                 }
                 className="flex items-center gap-3"
               >
